@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Взаємодія JavaScript з елементами HTML</h1>
+    <button onclick="alert(`уууууу кноппочкаааааа знизу бреше`)">натисни мене першою</button> <br><br>
+    <button onclick="alert(`уууууу кнопка знизу говорить правду`)">натисни</button> <br><br>
+    <button onclick="alert(`ууу вам надано відпустку від перевірки наших дуже страшних робіт ууу`)">натисни</button> <br><br>
+    <input type="number" id="num1" />
+    <span id="operation"></span>
+    <input type="number" id="num2"/>
+    <button onclick="sum()">+</button>
+    <button onclick="sub()">-</button>
+    <button onclick="mul()">*</button>
+    <button onclick="dil()">/</button>
+    <span id="result"></span>
+    <p>
+        Найпростіший спосіб взаємодіяти з елементом - це задати
+        йому атрибут "id". При цьому звернення до цього елемента 
+        буде аналогічним як до змінної з тим же іменем.
+
+
+    </p>
+
+    <h1>Дз</h1>
+    <input type="number" id="num12" />
+    <span id="operation"></span>
+    <input type="number" id="num22"/>
+    <button onclick="sum2()">=</button> <br>
+    <span id="summ"></span><br>
+    <span id="subb"></span><br>
+    <span id="divv"></span><br>
+    <span id="mull"></span><br>
+    <span id="stepp"></span><br>
+
+
+
+    <script>
+        //функції - іменовани скрипти - можливість
+        //виконати блок коду за іменем
+        function sum() {
+            var x = Number(num1.value)
+            var y = Number(num2.value)
+            result.innerText = `${x} + ${y} = ${x+y}`
+            operation.innerText = `+`
+        }
+
+        function sub() {
+            var x = Number(num1.value)
+            var y = Number(num2.value)
+            result.innerText = `${x} - ${y} = ${x-y}` 
+            operation.innerText = `-`
+        }
+
+        function mul() {
+            var x = Number(num1.value)
+            var y = Number(num2.value)
+            result.innerText = `${x} * ${y} = ${x*y}` 
+            operation.innerText = `*`
+        }
+
+        function dil() {
+            var x = Number(num1.value)
+            var y = Number(num2.value)
+            result.innerText = `${x} / ${y} = ${x/y}` 
+            operation.innerText = `/`
+            
+        }
+
+        function sum2() {
+            var x = Number(num12.value)
+            var y = Number(num22.value)
+            summ.innerText = `${x} + ${y} = ${x+y}`
+            subb.innerText = `${x} - ${y} = ${x-y}`
+            divv.innerText = `${x} / ${y} = ${x/y}`
+            mull.innerText = `${x} * ${y} = ${x*y}`
+            stepp.innerText = `${x} ** ${y} = ${x**y}`
+
+        }
+
+        /* інженерний (експоненційний формат чисел)
+        1.23E3
+        мантиса - цифри числа, записані так, що кома була 
+        після першої цифри
+        експонента - ступінь числа 10 на яку слід  домножити
+        мантису
+        1.23E3 = 1.23 * 10**3 = 1230
+        1.23E-3 = 1.23 * 10**-3 = 0.00123
+        100000000 - 1e8
+        */
+    </script>
+</body>
+</html>
