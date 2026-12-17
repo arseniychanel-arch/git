@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>events</title>
+</head>
+<body>
+    <h2>events, події</h2>
+    <p>Події (у програмуванні) - це повідомлення про певні зміни, що відбуваються протягом роботи програми. Події поділяються за
+        багатьома ознаками та становлять великий набір. Наприклад, події UI - натиснення кнопко миші, клавіш клавіатури, рух миші тощо.
+        - те, що проходить від користувача. Події життєвого циклу - подходять тоді, коли програма проходить
+        певні етапи: запуск, отрисовка, готовність до прийому UI подій, завершення тощо.
+
+    </p>
+    <p>
+        обробники (слухачі, Listeners) подій - скрипти, що запускаються при находженні події.
+        Для того щоб стати обробником , скрипт має "підписатись"  на подію . Є декілька способів
+        підписатись на подію:
+
+    </p>
+    <ul>
+        <li> за допомогою атрибта тега:
+            &lt; button onclick="..."
+
+        </li>
+        <li> за допомогою властивості елемента:
+                elem.onclick="..."
+
+        </li>
+        <li> за допомогою атрибта тега:
+                elem.addEventListener('click', '...')
+
+        </li>
+    </ul>
+    <div
+        style="width:100px; height: 100px; border: 1px solid black;"
+        onclick="alert('click detected')"> не тикай в мене
+        
+    </div>
+    <div
+        style="width:100px; height: 100px; margin-top: 10px; border: 1px solid black;"
+        id="block2"> не наводься!
+        
+    </div>
+
+    <div
+        style="width:100px; height: 100px; margin-top: 10px; border: 1px solid black;"
+        id="block3"> не наводься!
+        
+    </div>
+    <p id="scoret" style="display: block; text-align: center; ">
+        
+    </p>
+    <div
+        style="width:900; height: 500px; margin-top: 10px; border: 1px solid black;">
+        <div
+            style="width:100px; height: 100px;  background: url(belka1.png) no-repeat center/cover;"
+            id="block4">
+        
+        </div>
+
+
+<div id="scare-overlay" style="display: none; position: fixed; inset: 0; background: #000; z-index: 9999;">
+  <video id="scare-video" src="Дирижабль Ага.mp4" style="width: 100%; height: 100%; object-fit: cover;"></video>
+</div>
+
+    </div>
+    <script>
+        const overlay = document.getElementById('scare-overlay');
+        const video = document.getElementById('scare-video');
+        let interval = 2000;
+        let score = (interval / 100) / 2
+        let scscale = 1
+        const audioElement = new Audio("wrongnum.mp3");
+        scoret.innerHTML = score
+
+        audioElement.addEventListener('ended', () => {
+            overlay.style.display = "none";
+            // Здесь пиши код, который должен сработать в конце
+        });
+
+        block4.onclick = function() {
+            alert("+1");
+            interval -= 200;
+            score = (interval / 100) / 2
+            scscale += 0.5
+            scoret.innerHTML = score
+            scoret.style.scale = scscale
+            if (score == 0) {
+                alert("you won!");
+                block4.style.display = "none";
+                audioElement.play();
+                overlay.style.display = 'block';
+                video.volume = 0;
+                video.currentTime = 12;
+                video.play();
+            }
+            
+        }
+        
+        function move(){
+            let x = Math.round(Math.random() * 850);
+            let y = Math.round(Math.random() * 450);
+            block4.style.margin = `${y}px 0 0 ${x}px`;
+            setTimeout(move, interval);
+        }
+
+        move();
+
+        block2.onmouseenter = function() {
+            alert("On mouse enter detected")
+        }
+        block3.addEventListener('mouseover', function() {
+            block3.style['background'] = "url('belka1.png') no-repeat center/cover";
+        })
+        block3.onmouseleave = function() {
+            block3.style['background'] = "none";
+        }
+    </script>
+</body>
+</html>
